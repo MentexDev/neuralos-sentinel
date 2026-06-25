@@ -1,11 +1,17 @@
 # 🛡️ NeuralOS Sentinel — GitHub Action de ejemplo (opcional)
 #
-# Renombra este archivo a `sentinel.yml` para activarlo. Corre Sentinel en cada
-# Pull Request y deja el reporte como comentario. Requiere un ANTHROPIC_API_KEY
-# (o el secreto que use tu instalación de Claude Code en CI) en los secrets del repo.
+# ⚠️ PLANTILLA NO FUNCIONAL POR SÍ SOLA. Tal cual, el step "Run NeuralOS Sentinel"
+# NO ejecuta nada: es un placeholder que debes reemplazar por tu forma de invocar
+# Claude Code (con la skill instalada) en CI. Hasta que lo hagas, este workflow
+# falla a propósito para que no quede un CI "verde silencioso" que aparenta cobertura.
 #
-# Esto es una PLANTILLA: ajústala a tu setup de CI. Sentinel es read-only —
-# nunca modifica tu código, solo reporta.
+# Para activarlo: (1) renómbralo a `sentinel.yml`, (2) reemplaza el step de
+# invocación por tu runner real de Claude Code, (3) añade ANTHROPIC_API_KEY
+# (o el secreto que use tu instalación) a los secrets del repo.
+#
+# Sentinel es read-only — nunca modifica tu código, solo reporta. Nota de honestidad:
+# en CI el diff del PR se envía a la API de Anthropic para el análisis (igual que
+# cualquier petición a Claude); no hay un canal de salida adicional a terceros.
 
 name: Sentinel Security Scan
 
@@ -25,12 +31,13 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run NeuralOS Sentinel
-        # Reemplaza por tu forma de invocar Claude Code en CI con la skill instalada.
-        # El objetivo: ejecutar la skill `neuralos-sentinel` sobre el diff del PR
-        # y volcar el reporte en sentinel-report.md.
+        # 👉 REEMPLAZA este step por tu forma de invocar Claude Code en CI con la
+        #    skill instalada. El objetivo: ejecutar la skill `neuralos-sentinel`
+        #    sobre el diff del PR y volcar el reporte en sentinel-report.md.
+        #    Tal cual, FALLA a propósito para que nadie crea que ya cubre el PR.
         run: |
-          echo "Instala y ejecuta la skill neuralos-sentinel aquí."
-          echo "Ver README para el comando de instalación."
+          echo "::error::sentinel.yml es una plantilla sin configurar. Reemplaza el step 'Run NeuralOS Sentinel' por tu runner real de Claude Code (ver README)."
+          exit 1
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 

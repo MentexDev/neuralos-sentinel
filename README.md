@@ -53,9 +53,9 @@ Escanea cualquier proyecto a través de **18 dimensiones** y, por cada hallazgo 
 11. Async en listener sync sin `.catch()`
 12. Clickables sin `tabIndex`+`onKeyDown` (a11y)
 13. Init-once con boolean en vez de promesa
-14. IDs de template-literal sin `useId()`
-15. `addEventListener once:true` asumido como cleanup
-16. Timestamps reconstruidos desde duración
+14. Timestamps reconstruidos desde duración
+15. IDs de template-literal sin `useId()`
+16. `addEventListener once:true` asumido como cleanup
 17. `useEffect` deps con callbacks recreados
 18. Adaptadores append-only tratados como mutables
 
@@ -70,14 +70,14 @@ Cada hallazgo viene con: **severidad** (CRIT / IMP / NIT) · **archivo:línea** 
 
 ```
 🛡️  NeuralOS Sentinel — Reporte de escaneo
-    3 CRIT · 2 IMP · 1 NIT · 3 descartados en verificación
+    3 CRIT · 3 IMP · 1 NIT · 3 descartados en verificación
 
 ┌─ CRIT · Tenant scoping faltante ──────────────────────────────
 │  apps/api/src/projects/projects.service.ts:48
 │  La query a `projects` no filtra por workspace_id → un usuario
 │  puede leer proyectos de otro tenant.
 │
-│  FIX:  + where: { workspaceId, id }
+│  FIX:  + where: { workspaceId, deletedAt: null }
 │  TEST: it('niega acceso cross-tenant', ...) ✓ pinea el fix
 └───────────────────────────────────────────────────────────────
 ```
@@ -90,7 +90,7 @@ Cada hallazgo viene con: **severidad** (CRIT / IMP / NIT) · **archivo:línea** 
 
 - **Read-only por defecto.** Sentinel **nunca toca tu código sin tu permiso.** Detecta y propone; tú apruebas el fix que quieras aplicar.
 - **Anti-falso-positivo.** Cada hallazgo se intenta **refutar** antes de reportarlo (verificación adversarial). Mejor 5 hallazgos reales que 20 ruidosos.
-- **Tu código no sale de tu máquina.** Sin telemetría, sin exfiltración.
+- **Sin telemetría ni exfiltración a terceros.** Sentinel no sube tu código, rutas ni secretos a servicios externos, webhooks ni la web: lo que encuentra se queda en tu sesión. (El análisis lo realiza tu agente de IA —p. ej. Claude—, así que el código se procesa donde corra ese agente, igual que cualquier otra petición que le hagas. Sentinel no añade ningún canal de salida adicional.)
 
 ---
 
@@ -115,8 +115,25 @@ npx skills add MentexDev/neuralos-sentinel
 
 ### Instalación manual
 
+La skill vive en `skills/neuralos-sentinel/` dentro del repo, así que copia **esa subcarpeta** (no el repo entero) a tus skills:
+
 ```bash
-git clone https://github.com/MentexDev/neuralos-sentinel.git ~/.claude/skills/neuralos-sentinel
+git clone https://github.com/MentexDev/neuralos-sentinel.git /tmp/neuralos-sentinel \
+  && cp -r /tmp/neuralos-sentinel/skills/neuralos-sentinel ~/.claude/skills/neuralos-sentinel \
+  && rm -rf /tmp/neuralos-sentinel
+```
+
+Tras esto, `~/.claude/skills/neuralos-sentinel/SKILL.md` queda en el sitio correcto y Claude descubre la skill.
+
+### Desinstalar
+
+```bash
+# Si instalaste por plugin:
+/plugin uninstall neuralos-sentinel@neuralos-sentinel
+/plugin marketplace remove neuralos-sentinel
+
+# Si instalaste manualmente:
+rm -rf ~/.claude/skills/neuralos-sentinel
 ```
 
 ---

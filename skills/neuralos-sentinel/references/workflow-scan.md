@@ -38,8 +38,8 @@ El escaneo cubre **18 dimensiones**, definidas en dos archivos de referencia. No
 | Seguridad | 8 | `references/security-rules.md` |
 | Blind spots (builder-mode) | 10 | `references/blindspots.md` |
 
-- Las **8 de seguridad** son universales: aplican a cualquier stack (secretos en git, auth-by-default, validación en boundaries, tenant scoping, timeouts, idempotencia, PII en logs, fallos silenciosos).
-- Los **10 blind spots** tienen acento React/TS/Node/SQLite (los 10 builder-mode blind spots del protocolo C-A-R), pero **el principio de cada uno es portable** a otros stacks. Lee la regla, no solo el ejemplo de código.
+- Las **8 de seguridad** son universales: aplican a cualquier stack. El catálogo exacto (con patrón, fix y test por cada una) vive en `references/security-rules.md` — es la única fuente de verdad; léelo de ahí en vez de fiarte de un resumen. Son: 1) secretos en código/git, 2) auth-by-default / endpoints sin auth, 3) tenant scoping / RLS faltante, 4) init-plan trap de RLS (`SELECT auth.uid()`), 5) CORS / headers de seguridad, 6) PII en logs, 7) validación en boundaries, 8) dependencias vulnerables.
+- Los **10 blind spots** tienen acento React/TS/Node/SQLite (los 10 builder-mode blind spots del protocolo C-A-R), definidos en `references/blindspots.md`, pero **el principio de cada uno es portable** a otros stacks. Lee la regla, no solo el ejemplo de código.
 
 ---
 
@@ -100,7 +100,7 @@ El escaneo cubre **18 dimensiones**, definidas en dos archivos de referencia. No
 3. Ordenar el reporte por severidad: **CRIT → IMP → NIT**.
 4. Emitir el reporte en el formato de `examples/sample-report.md`.
 
-**WEDGE — qué hace único a Sentinel:** la mayoría de los escáneres (Cyber Neo y similares) **solo reportan el problema**. Sentinel entrega además **el fix mínimo y el test que lo pinea**. El reporte no es "aquí hay 7 problemas, suerte" — es "aquí hay 7 problemas, aquí está el cambio exacto para cada uno, y aquí está el test que evita que vuelva".
+**WEDGE — qué hace único a Sentinel:** la mayoría de los linters/escáneres **solo reportan el problema**. Sentinel entrega además **el fix mínimo y el test que lo pinea**. El reporte no es "aquí hay 7 problemas, suerte" — es "aquí hay 7 problemas, aquí está el cambio exacto para cada uno, y aquí está el test que evita que vuelva".
 
 **Salida de la Fase 3:** el reporte final (read-only — propuesto, no aplicado).
 

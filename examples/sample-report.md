@@ -1,5 +1,7 @@
 # NeuralOS Sentinel — Reporte de Escaneo
 
+> ⚠️ **REPORTE DE EJEMPLO — datos ficticios.** El proyecto `acme-saas`, el commit, los archivos, los tiempos y los hallazgos son ilustrativos para mostrar el **formato** del reporte; no corresponden a ningún escaneo real. Cuando corras Sentinel sobre tu repo, verás tus propios hallazgos.
+
 **Proyecto:** `acme-saas` · Next.js 16 (`apps/web`) + NestJS (`apps/api`) + Supabase/PostgreSQL
 **Modo:** `read-only` · escaneo estático + verificación adversarial
 **Commit auditado:** `a1f9c3e` (rama `main`)
