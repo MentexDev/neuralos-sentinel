@@ -1,0 +1,6 @@
+# Sentinel no genera artefactos persistentes, pero por higiene:
+node_modules/
+.DS_Store
+*.log
+sentinel-report.md
+.smoke-tmp/

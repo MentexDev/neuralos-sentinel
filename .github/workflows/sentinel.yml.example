@@ -1,0 +1,49 @@
+# 🛡️ NeuralOS Sentinel — GitHub Action de ejemplo (opcional)
+#
+# Renombra este archivo a `sentinel.yml` para activarlo. Corre Sentinel en cada
+# Pull Request y deja el reporte como comentario. Requiere un ANTHROPIC_API_KEY
+# (o el secreto que use tu instalación de Claude Code en CI) en los secrets del repo.
+#
+# Esto es una PLANTILLA: ajústala a tu setup de CI. Sentinel es read-only —
+# nunca modifica tu código, solo reporta.
+
+name: Sentinel Security Scan
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  sentinel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run NeuralOS Sentinel
+        # Reemplaza por tu forma de invocar Claude Code en CI con la skill instalada.
+        # El objetivo: ejecutar la skill `neuralos-sentinel` sobre el diff del PR
+        # y volcar el reporte en sentinel-report.md.
+        run: |
+          echo "Instala y ejecuta la skill neuralos-sentinel aquí."
+          echo "Ver README para el comando de instalación."
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Comment report on PR
+        if: always() && hashFiles('sentinel-report.md') != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('sentinel-report.md', 'utf8');
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `## 🛡️ NeuralOS Sentinel\n\n${body}`,
+            });

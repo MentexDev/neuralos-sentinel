@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "neuralos-sentinel",
+  "description": "The security + builder-mode bug guard for AI-written code. Catches the bug and brings you the fix with its regression test.",
+  "owner": {
+    "name": "NeuralOS",
+    "url": "https://github.com/MentexDev/neuralos-sentinel"
+  },
+  "plugins": [
+    {
+      "name": "neuralos-sentinel",
+      "description": "Scans any project across 18 dimensions (8 security + 10 builder-mode blind spots) and proposes the fix plus the regression test that pins it. Read-only by default.",
+      "author": {
+        "name": "NeuralOS"
+      },
+      "category": "security",
+      "source": "./",
+      "homepage": "https://github.com/MentexDev/neuralos-sentinel"
+    }
+  ]
+}

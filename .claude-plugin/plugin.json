@@ -1,0 +1,21 @@
+{
+  "name": "neuralos-sentinel",
+  "description": "Security + builder-mode bug guard for AI-written code. Scans your repo across 18 dimensions (8 security + 10 builder-mode blind spots), then brings you the fix AND the regression test that pins it. Read-only by default — never touches your code without your OK.",
+  "version": "1.0.0",
+  "author": {
+    "name": "NeuralOS",
+    "url": "https://github.com/MentexDev/neuralos-sentinel"
+  },
+  "homepage": "https://github.com/MentexDev/neuralos-sentinel",
+  "repository": "https://github.com/MentexDev/neuralos-sentinel",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "code-review",
+    "audit",
+    "accessibility",
+    "regression-tests",
+    "ai-code",
+    "static-analysis"
+  ]
+}
